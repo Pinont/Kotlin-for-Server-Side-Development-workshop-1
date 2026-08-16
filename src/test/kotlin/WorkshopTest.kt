@@ -1,8 +1,7 @@
 import kotlin.test.Test
 import kotlin.test.assertEquals
-import org.example.calculateTotalElectronicsPriceOver500
-import org.example.countElectronicsOver500
-import org.example.Product
+import kotlin.test.assertFalse
+import kotlin.test.assertTrue
 
 class WorkshopTest {
 
@@ -54,30 +53,43 @@ class WorkshopTest {
     // --- Tests for Workshop #2: Data Analysis Pipeline ---
 
     @Test
-    fun `test calculateTotalElectronicsPriceOver500`() {
-        val products = listOf(
-            Product("Laptop", 35000.0, "Electronics"),
-            Product("Keyboard", 499.0, "Electronics"),
-            Product("T-shirt", 1000.0, "Apparel")
-        )
-        // Only Laptop meets criteria (>500 Electronics)
-        val expected = 35000.0
-        val actual = calculateTotalElectronicsPriceOver500(products)
-        assertEquals(expected, actual, 0.001)
+    fun `valid 13 digit id returns true`() {
+        val id = "1101700185206" // check sum
+
+        val result = validateCitizenId(id);
+
+        assertTrue(result);
     }
 
     @Test
-    fun `test countElectronicsOver500`() {
-        val products = listOf(
-            Product("Laptop", 35000.0, "Electronics"),
-            Product("Keyboard", 499.0, "Electronics"),
-            Product("Monitor", 7500.0, "Electronics"),
-            Product("T-shirt", 1000.0, "Apparel")
-        )
-        // Laptop and Monitor meet criteria (>500 Electronics)
-        val expected = 2
-        val actual = countElectronicsOver500(products)
-        assertEquals(expected, actual)
+    fun `id with wrong length returns false` () {
+        assertFalse(validateCitizenId("123456789012")) // 12 digits
+        assertFalse(validateCitizenId("12345643434789012")) // > 13 digit
+        assertFalse(validateCitizenId("")) // blank
+    }
+
+    @Test
+    fun `id containing non digit characters returns false` () {
+        assertFalse(validateCitizenId("123456789012a")) // contains letter
+        assertFalse(validateCitizenId("12345678901 2")) // contains space
+        assertFalse(validateCitizenId("asdksjlfgkjdj")) // full letter
+    }
+
+    @Test
+    fun `id with wrong checksum returns false`() {
+        // หลักที่ 13 ต้องเป็น check digit ที่คำนวณจาก 12 หลักแรก
+        // 110170018520 → check digit ที่ถูกต้องคือ 6
+        assertFalse(validateCitizenId("1101700185207")) // หลักสุดท้ายผิด
+        assertFalse(validateCitizenId("1234567890129")) // ที่ถูกคือ ...1
+
+        // ใบที่ checksum ถูกต้อง ต้องยังผ่านอยู่
+        assertTrue(validateCitizenId("3509900547250"))
+        assertTrue(validateCitizenId("1234567890121"))
+    }
+
+    @Test
+    fun `id with Thai number returns true` () {
+        assertFalse(validateCitizenId("๑๑๐๑๙๐๐๑๔๕๒๐๖"))
     }
 
     // --- Tests for Workshop #2: Data Analysis Pipeline End ---

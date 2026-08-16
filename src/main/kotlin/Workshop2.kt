@@ -68,14 +68,3 @@ fun main() {
     println("   - จะไม่มีการสร้าง Collection กลางทาง ทำให้ประหยัดหน่วยความจำและเร็วกว่ามากสำหรับชุดข้อมูลขนาดใหญ่ เพราะทำงานกับข้อมูลทีละชิ้นและทำทุกขั้นตอนให้เสร็จในรอบเดียว")
     println("   - การคำนวณจะเกิดขึ้นเมื่อมี 'Terminal Operation' มาเรียกใช้เท่านั้น (ในที่นี้คือ .sum())")
 }
-
-// ฟังก์ชันสำหรับคำนวณผลรวมราคาสินค้า Electronics ที่ราคา > 500
-fun calculateTotalElectronicsPriceOver500(products: List<Product>): Double =
-    products
-        .filter { it.category == "Electronics" }
-        .filter { it.price > 500 }.sumOf { it.price }
-
-// ฟังก์ชันสำหรับนับจำนวนสินค้าที่อยู่ในหมวด 'Electronics' และมีราคามากกว่า 500 บาท
-fun countElectronicsOver500(products: List<Product>): Int =
-    products
-        .filter { it.category == "Electronics" }.count { it.price > 500 }
